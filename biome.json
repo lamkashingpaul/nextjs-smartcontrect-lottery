@@ -23,7 +23,13 @@
         "noUnknownAtRules": "off"
       },
       "nursery": {
-        "useSortedClasses": "warn"
+        "useSortedClasses": {
+          "fix": "safe",
+          "level": "warn"
+        }
+      },
+      "performance": {
+        "noBarrelFile": "error"
       }
     },
     "domains": {
@@ -41,6 +47,14 @@
   "css": {
     "parser": {
       "tailwindDirectives": true
+    }
+  },
+  "json": {
+    "parser": {
+      "allowTrailingCommas": true
+    },
+    "formatter": {
+      "trailingCommas": "none"
     }
   }
 }
