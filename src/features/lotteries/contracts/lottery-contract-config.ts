@@ -1,5 +1,16 @@
+import type { Address } from "viem";
+import { hardhat, mainnet, sepolia } from "wagmi/chains";
+
+export const lotteryContractAddresses: Record<number, Address> = {
+  [hardhat.id]: process.env
+    .NEXT_PUBLIC_LOTTERY_CONTRACT_ADDRESS_HARDHAT as Address,
+  [sepolia.id]: process.env
+    .NEXT_PUBLIC_LOTTERY_CONTRACT_ADDRESS_SEPOLIA as Address,
+  [mainnet.id]: process.env
+    .NEXT_PUBLIC_LOTTERY_CONTRACT_ADDRESS_MAINNET as Address,
+} as const;
+
 export const lotteryContractConfig = {
-  address: process.env.NEXT_PUBLIC_LOTTERY_CONTRACT_ADDRESS as `0x${string}`,
   abi: [
     {
       inputs: [
