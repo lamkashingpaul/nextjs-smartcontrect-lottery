@@ -2,12 +2,13 @@
 
 import { useConnection } from "wagmi";
 import { ZERO_ADDRESS } from "@/features/common/constants";
-import { useReadLotteryContracts } from "@/features/lotteries/api/use-read-lottery-contracts";
+import { useReadLotteryDetails } from "@/features/lotteries/api/use-read-lottery-details";
+import { EnterLotteryForm } from "@/features/lotteries/components/enter-lottery-form";
 
 export const LotteryContractDetails = () => {
   const { isConnected } = useConnection();
   const { data, isLoading, isError, error, isEnabled } =
-    useReadLotteryContracts();
+    useReadLotteryDetails();
 
   if (!isConnected) {
     return <NotConnectedView />;
@@ -32,7 +33,14 @@ export const LotteryContractDetails = () => {
     numberOfPlayers,
     lastTimeStamp,
     interval,
-  ] = data.map((result) => result.result);
+  ] = data.map((d) => d.result) as [
+    bigint,
+    string,
+    bigint,
+    bigint,
+    bigint,
+    bigint,
+  ];
 
   const entranceFeeInEth = Number(entranceFee) / 1e18;
   const isRaffleOpen = Number(raffleState) === 0;
@@ -162,13 +170,10 @@ export const LotteryContractDetails = () => {
           </p>
         </div>
 
-        <button
-          type="button"
-          disabled={!isRaffleOpen}
-          className="w-full rounded-xl bg-linear-to-r from-indigo-600 to-purple-600 px-6 py-4 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
-        >
-          {isRaffleOpen ? "🎫 Enter Lottery" : "⏳ Draw in Progress"}
-        </button>
+        <EnterLotteryForm
+          isRaffleOpen={isRaffleOpen}
+          entranceFee={entranceFee}
+        />
       </div>
     </div>
   );

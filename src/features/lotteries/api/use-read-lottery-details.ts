@@ -6,11 +6,11 @@ import {
   lotteryContractConfig,
 } from "@/features/lotteries/contracts/lottery-contract-config";
 
-export const useReadLotteryContracts = () => {
+export const useReadLotteryDetails = () => {
   const chainId = useChainId();
   const address = lotteryContractAddresses[chainId];
 
-  const q = useReadContracts({
+  const r = useReadContracts({
     contracts: [
       { address, ...lotteryContractConfig, functionName: "getEntranceFee" },
       { address, ...lotteryContractConfig, functionName: "getRecentWinner" },
@@ -24,5 +24,5 @@ export const useReadLotteryContracts = () => {
     },
   });
 
-  return q;
+  return r;
 };
